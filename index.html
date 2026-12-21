@@ -107,9 +107,9 @@ body{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .rsvp-opt{position:absolute;left:45px;width:400px;height:56px;box-sizing:border-box;border-radius:10.5px;background:rgba(97,7,35,.12);display:flex;align-items:center;padding:0 13.44px;font-size:21px;line-height:28.9px;font-weight:400;cursor:pointer;transition:background-color .15s}
 .rsvp-opt.on{background:rgb(251,252,242)}
 .rsvp-opt input{position:absolute;top:0;left:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.rsvp-btn{position:absolute;left:45px;top:848px;width:400px;height:61px;border:0;border-radius:31.5px;background:rgb(251,252,242);color:rgb(97,7,35);font:700 24.5px/34.1px YACgETiWKS8_0,sans-serif;cursor:pointer;padding:0;-webkit-appearance:none;appearance:none}
+.rsvp-btn{position:absolute;left:45px;top:868px;width:400px;height:61px;border:0;border-radius:31.5px;background:rgb(251,252,242);color:rgb(97,7,35);font:700 24.5px/34.1px YACgETiWKS8_0,sans-serif;cursor:pointer;padding:0;-webkit-appearance:none;appearance:none}
 .rsvp-btn:disabled{opacity:.6;cursor:default}
-.rsvp-msg{position:absolute;left:45px;top:918px;width:400px;text-align:center;font-size:15px;line-height:19px;font-weight:700;color:rgb(121,50,75)}
+.rsvp-msg{position:absolute;left:45px;top:935px;width:400px;text-align:center;font-size:15px;line-height:19px;font-weight:700;color:rgb(121,50,75)}
 .rsvp-done{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .rsvp-done[hidden]{display:none}
 .rsvp-done-t{font-weight:700;font-size:41.02px;line-height:56.45px}
@@ -142,19 +142,22 @@ a.wa-link,a.wa-link:visited,a.wa-link:hover,a.wa-link:active{color:inherit!impor
     <div class="rsvp-title">Confirmación de<br>Asistencia</div>
 
     <div class="rsvp-fields" id="rsvpFields">
-      <label class="rsvp-label" for="fNombre" style="left:45px;top:193px">Nombre Completo</label>
-      <input class="rsvp-input" id="fNombre" name="nombre" type="text" maxlength="150" autocomplete="name" style="top:233px">
+      <label class="rsvp-label" for="fNombre" style="left:45px;top:178px">Nombre Completo</label>
+      <input class="rsvp-input" id="fNombre" name="nombre" type="text" maxlength="150" autocomplete="name" style="top:216px">
 
-      <div class="rsvp-q" style="top:330px">Asistirás a nuestra boda?</div>
-      <label class="rsvp-opt" style="top:370px"><input type="radio" name="asistencia" value="Sí, no me lo perdería!"><span>Sí, no me lo perdería!</span></label>
-      <label class="rsvp-opt" style="top:437px"><input type="radio" name="asistencia" value="No podre acompañarlos."><span>No podre acompañarlos.</span></label>
+      <label class="rsvp-label" for="fTel" style="left:45px;top:291px">Número de teléfono</label>
+      <input class="rsvp-input" id="fTel" name="telefono" type="tel" inputmode="tel" maxlength="25" autocomplete="tel" style="top:329px">
 
-      <div class="rsvp-q" style="top:535px">¿Llevarás acompañante?</div>
-      <label class="rsvp-opt" style="top:575px"><input type="radio" name="acompanante" value="Sí"><span>Sí</span></label>
-      <label class="rsvp-opt" style="top:642px"><input type="radio" name="acompanante" value="No"><span>No</span></label>
+      <div class="rsvp-q" style="top:404px">Asistirás a nuestra boda?</div>
+      <label class="rsvp-opt" style="top:442px"><input type="radio" name="asistencia" value="Sí, no me lo perdería!"><span>Sí, no me lo perdería!</span></label>
+      <label class="rsvp-opt" style="top:506px"><input type="radio" name="asistencia" value="No podre acompañarlos."><span>No podre acompañarlos.</span></label>
 
-      <label class="rsvp-label" for="fAcomp" style="left:45px;top:740px">Nombre del acompañante:</label>
-      <input class="rsvp-input" id="fAcomp" name="nombreAcompanante" type="text" maxlength="150" style="top:780px">
+      <div class="rsvp-q" style="top:582px">¿Llevarás acompañante?</div>
+      <label class="rsvp-opt" style="top:620px"><input type="radio" name="acompanante" value="Sí"><span>Sí</span></label>
+      <label class="rsvp-opt" style="top:684px"><input type="radio" name="acompanante" value="No"><span>No</span></label>
+
+      <label class="rsvp-label" for="fAcomp" style="left:45px;top:760px">Nombre del acompañante:</label>
+      <input class="rsvp-input" id="fAcomp" name="nombreAcompanante" type="text" maxlength="150" style="top:798px">
 
       <button class="rsvp-btn" id="rsvpBtn" type="submit">ENVIAR</button>
       <div class="rsvp-msg" id="rsvpMsg" role="status" aria-live="polite"></div>
@@ -274,9 +277,11 @@ a.wa-link,a.wa-link:visited,a.wa-link:hover,a.wa-link:active{color:inherit!impor
       nombre: val('nombre'),
       asistencia: val('asistencia'),
       acompanante: val('acompanante'),
-      nombreAcompanante: val('nombreAcompanante')
+      nombreAcompanante: val('nombreAcompanante'),
+      telefono: val('telefono')
     };
     if (!data.nombre) { msg.textContent = 'Por favor escribe tu nombre completo.'; return; }
+    if ((data.telefono.match(/\d/g) || []).length < 10) { msg.textContent = 'Por favor escribe tu número de teléfono (10 dígitos).'; return; }
     if (!data.asistencia) { msg.textContent = 'Por favor indica si asistirás.'; return; }
     if (data.acompanante === 'Sí' && !data.nombreAcompanante) { msg.textContent = 'Por favor escribe el nombre de tu acompañante.'; return; }
     msg.textContent = '';
